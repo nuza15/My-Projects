@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@theme {
+  --color-cream: #f7f0e6;
+  --color-sand: #ecdfcc;
+  --color-clay: #c4643f;
+  --color-clay-dark: #9c4a2b;
+  --color-sage: #8a9a78;
+  --color-forest: #2f3d2c;
+  --color-bark: #3b2a21;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+@layer base {
+  *, ::before, ::after { min-width: 0; }
+  html { overflow-x: clip; scroll-behavior: smooth; }
+  body { @apply bg-cream font-sans text-bark antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes sway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes heart { 0% { transform: scale(1); } 30% { transform: scale(1.4); } 60% { transform: scale(.9); } 100% { transform: scale(1); } }
+@layer components {
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 5s ease-in-out infinite; }
+  .reveal { opacity: 0; }
+  .reveal.in { animation: fade-up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .bump { animation: bump .45s ease-out; }
+  .heart-pop { animation: heart .45s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } }

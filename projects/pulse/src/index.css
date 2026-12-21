@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@theme {
+  --color-coal: #0d0d0d;
+  --color-blaze: #ff5a1f;
+  --color-bone: #f2f0ea;
+  --color-ash: #9a978f;
+  --color-volt: #d7ff3a;
+  --font-heavy: "Archivo Black", Impact, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+@layer base {
+  *, ::before, ::after { min-width: 0; }
+  html { overflow-x: clip; }
+  body { @apply bg-bone font-mono text-coal antialiased; overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--color-blaze); outline-offset: 2px; }
+}
+@layer components {
+  .box { @apply border-[3px] border-coal bg-bone; box-shadow: 6px 6px 0 var(--color-coal); }
+  .btn { @apply inline-flex min-h-12 items-center justify-center border-[3px] border-coal px-5 font-heavy uppercase transition-transform active:translate-x-[3px] active:translate-y-[3px]; box-shadow: 4px 4px 0 var(--color-coal); }
+}
+
+@keyframes slam { 0% { opacity: 0; transform: scale(1.8) rotate(-4deg); filter: blur(8px); } 60% { opacity: 1; transform: scale(.96); filter: none; } 100% { transform: none; } }
+@keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.045); } 30% { transform: scale(1); } 45% { transform: scale(1.025); } }
+@keyframes stamp { 0% { transform: scale(1.6) rotate(-12deg); } 100% { transform: none; } }
+@keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--r)); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@layer components {
+  .reveal { opacity: 0; }
+  .reveal.in { animation: rise .6s cubic-bezier(.2,1.2,.4,1) both; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; } *, *::before, *::after { animation: none !important; transition: none !important; } }
