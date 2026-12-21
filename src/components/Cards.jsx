@@ -56,6 +56,38 @@ const ART = {
       <path d="m88 80 6 6 12-14" fill="none" stroke="#2f5bff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
+  music: (
+    <>
+      <circle cx="60" cy="60" r="46" fill="#14121c" stroke="#0b0730" strokeWidth="3" />
+      {[38, 30, 22].map((r) => <circle key={r} cx="60" cy="60" r={r} fill="none" stroke="#3a3650" strokeWidth="1.5" />)}
+      <circle cx="60" cy="60" r="15" fill="#ff3d81" stroke="#0b0730" strokeWidth="3" /><circle cx="60" cy="60" r="3" fill="#0b0730" />
+      <path d="M100 14 92 66 78 82" fill="none" stroke="url(#chromeG)" strokeWidth="6" strokeLinecap="round" /><circle cx="100" cy="14" r="7" {...S} />
+    </>
+  ),
+  recipe: (
+    <>
+      <circle cx="60" cy="66" r="44" {...S} />
+      <circle cx="60" cy="66" r="32" fill="#e4572e" stroke="#0b0730" strokeWidth="3" />
+      {[[48, 58], [70, 60], [58, 78]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx="9" ry="7" fill="#fff" stroke="#0b0730" strokeWidth="2" /><circle cx={x} cy={y} r="3.5" fill="#f3b61f" /></g>)}
+      {[48, 60, 72].map((x) => <path key={x} d={`M${x} 18c-5-5 5-8 0-14`} fill="none" stroke="#0b0730" strokeWidth="2.5" strokeLinecap="round" />)}
+    </>
+  ),
+  game: (
+    <>
+      <rect x="14" y="22" width="44" height="58" rx="8" fill="#ff8fab" stroke="#0b0730" strokeWidth="3" transform="rotate(-10 36 51)" />
+      <rect x="62" y="22" width="44" height="58" rx="8" {...S} transform="rotate(10 84 51)" />
+      <path d="M84 36l4 8 9 1-6.5 6 1.6 9-8.1-4.4-8.1 4.4 1.6-9-6.5-6 9-1z" fill="#ffe156" stroke="#0b0730" strokeWidth="2.5" strokeLinejoin="round" />
+      <rect x="38" y="70" width="44" height="40" rx="8" fill="#7ee8c4" stroke="#0b0730" strokeWidth="3" />
+      <text x="60" y="98" textAnchor="middle" fontFamily="Unbounded" fontWeight="900" fontSize="20" fill="#0b0730">F</text>
+    </>
+  ),
+  weather: (
+    <>
+      <circle cx="48" cy="46" r="22" fill="#ffd45c" stroke="#0b0730" strokeWidth="3" />
+      <path d="M36 98a16 16 0 0 1-2-32 22 22 0 0 1 42-6 18 18 0 0 1 8 38z" {...S} />
+      {[44, 60, 76].map((x) => <path key={x} d={`M${x} 104l-4 10`} stroke="#4f7cff" strokeWidth="4" strokeLinecap="round" />)}
+    </>
+  ),
 }
 
 export function ChromeDefs() {
@@ -151,9 +183,9 @@ export default function Projects() {
       <div className="wrap">
         <Reveal className="mb-12 text-center">
           <h2 className="chrome font-display text-[clamp(48px,10vw,128px)] font-black leading-[0.9] tracking-[-0.03em]">PROJECTS</h2>
-          <p className="mt-4 inline-block rounded-full border-2 border-navy bg-white px-4 py-2 pixel text-[13px]">6 live projects, 6 different styles · click a card to flip</p>
+          <p className="mt-4 inline-block rounded-full border-2 border-navy bg-white px-4 py-2 pixel text-[13px]">{PROJECTS.length} live projects, {PROJECTS.length} different styles · click a card to flip</p>
         </Reveal>
-        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:[&>*:last-child:nth-child(3n+1)]:col-start-2">
           {PROJECTS.map((p, i) => (
             <Reveal key={p.title} delay={(i % 3) * 90}><Card p={p} i={i} /></Reveal>
           ))}

@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #fbf5ea;
+  --color-cream: #fffaf1;
+  --color-ink: #1d1a16;
+  --color-tomato: #e4572e;
+  --color-mustard: #f3b61f;
+  --color-basil: #2f6b4f;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "Work Sans", system-ui, sans-serif;
+}
+@layer base {
+  *, ::before, ::after { min-width: 0; }
+  html { overflow-x: clip; scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-ink antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--color-tomato); outline-offset: 3px; border-radius: 6px; }
+  button { cursor: pointer; }
+}
+@keyframes fade-up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+@keyframes step-in { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: none; } }
+@keyframes word-in { from { opacity: 0; transform: translateY(70%) rotate(4deg); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .5; } 100% { opacity: 0; transform: translateY(-10px); } }
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold transition-transform hover:-translate-y-0.5 active:translate-y-0; }
+  .reveal { opacity: 0; }
+  .reveal.in { animation: fade-up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .steam path { animation: steam 2.4s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  .reveal { opacity: 1; }
+}

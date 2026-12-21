@@ -3,7 +3,7 @@
 set -euo pipefail
 export VITE_PAGES=1
 npm ci && npx vite build
-for app in shop ledgerly wander pulse tidy; do
+for app in shop ledgerly wander pulse tidy groove saffron flipside nimbus; do
   (cd "projects/$app" && npm ci && npx vite build --outDir "../../dist/$app" --emptyOutDir)
 done
 touch dist/.nojekyll
