@@ -134,13 +134,35 @@ export const PROJECTS = [
     tags: ['React', 'Canvas particles', 'Intl time zones', 'SVG charts'],
     href: live('nimbus', 'UatQyeP5krhFUbobpg3ULc'),
   },
+  {
+    title: 'Anbani',
+    kind: 'Learning app',
+    year: '2026',
+    art: 'learn',
+    g: 'linear-gradient(135deg,#d7263d,#f2b134)',
+    look: 'Warm paper, Georgian red and gold, bold serif',
+    blurb: 'Learn the 33 letters of the Georgian alphabet with flip-through cards, quick quizzes, XP, combos and a streak. You can even write your name in Georgian.',
+    tags: ['React', 'Quiz logic', 'Unicode', 'localStorage'],
+    href: live('anbani', 'UgT2ZdpimxUZx5nxMD44Vs'),
+  },
+  {
+    title: 'Kino',
+    kind: 'Cinema booking',
+    year: '2026',
+    art: 'cinema',
+    g: 'linear-gradient(135deg,#1a0710,#e8b04a)',
+    look: 'Velvet red and gold, art deco type',
+    blurb: 'Book a film night: pick a showtime, choose seats on a live seat map, add popcorn and get an animated ticket with a barcode.',
+    tags: ['React', 'Multi-step flow', 'Seat map', 'SVG posters'],
+    href: live('kino', 'T7GasB5bLgNQpW4ub3tQU1'),
+  },
 ]
 
 // level: 3 advanced, 2 intermediate, 1 learning
 export const SKILLS = [
-  ['React', 3], ['HTML', 3], ['CSS', 3], ['Tailwind CSS', 3],
+  ['React', 3], ['JavaScript', 3], ['HTML', 3], ['CSS', 3], ['Tailwind CSS', 3],
   ['C++', 2], ['Java', 2], ['MySQL', 2], ['Scratch', 2],
-  ['JavaScript', 1], ['Python', 1], ['Kotlin', 1], ['C#', 1],
+  ['Python', 1], ['Kotlin', 1], ['C#', 1],
 ]
 
 export const LANGUAGES = [

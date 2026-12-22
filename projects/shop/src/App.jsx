@@ -168,8 +168,8 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="bg-forest px-4 py-10 text-center text-[14px] text-cream/75">Clay &amp; Leaf is a demo shop built with React and Tailwind CSS by Nutsa Razmadze. Nothing is for sale.</footer>
-      <a href={PORTFOLIO_URL} className="fixed bottom-4 left-4 z-20 inline-flex min-h-10 items-center gap-2 rounded-full bg-bark/90 px-4 text-[13px] font-medium text-cream shadow-lg backdrop-blur transition-transform hover:-translate-y-0.5">← Built by Nutsa · Portfolio</a>
+      <footer className="bg-forest px-4 py-10 text-center text-[14px] text-cream/75"><p>Clay &amp; Leaf is a demo shop built with React and Tailwind CSS by Nutsa Razmadze. Nothing is for sale.</p><a href={PORTFOLIO_URL} className="mt-4 inline-flex min-h-10 items-center rounded-full border border-cream/30 px-4 text-cream transition-colors hover:bg-cream hover:text-forest">← Back to the portfolio</a></footer>
+      <a href={PORTFOLIO_URL} className="fixed bottom-4 left-4 z-20 hidden sm:inline-flex min-h-10 items-center gap-2 rounded-full bg-bark/90 px-4 text-[13px] font-medium text-cream shadow-lg backdrop-blur transition-transform hover:-translate-y-0.5">← Built by Nutsa · Portfolio</a>
 
       {/* quick view */}
       {view && (

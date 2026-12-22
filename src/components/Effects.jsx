@@ -39,7 +39,7 @@ export function Sparkles() {
   return null
 }
 
-const BOOT = ['NUTSA OS 2000  (c) Nutsa Razmadze', 'Loading react.dll ............ OK', 'Loading tailwind.css ......... OK', 'Loading creativity.sys ....... OK', 'Mounting C:\\PROJECTS ....... 10 found', 'Starting desktop ...']
+const BOOT = ['NUTSA OS 2000  (c) Nutsa Razmadze', 'Loading react.dll ............ OK', 'Loading tailwind.css ......... OK', 'Loading creativity.sys ....... OK', 'Mounting C:\\PROJECTS ....... 12 found', 'Starting desktop ...']
 
 // Boot screen. Click or press any key to skip.
 export function Boot() {

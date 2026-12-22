@@ -54,11 +54,13 @@ function Toast({ msg }) {
 const WORDS = ['cosy', 'cheesy', 'quick', 'green', 'sweet']
 function Rotator() {
   const [i, setI] = useState(0)
+  const [w, setW] = useState(null)
+  const word = useRef(null)
   useEffect(() => { const t = setInterval(() => setI((n) => (n + 1) % WORDS.length), 2200); return () => clearInterval(t) }, [])
+  useEffect(() => { if (word.current) setW(word.current.offsetWidth) }, [i])
   return (
-    <span className="relative inline-grid overflow-hidden align-bottom">
-      <span key={i} className="col-start-1 row-start-1 animate-[word-in_.6s_cubic-bezier(.2,.8,.2,1)_both] italic text-tomato">{WORDS[i]}</span>
-      <span className="invisible col-start-1 row-start-1 italic">cheesy</span>
+    <span className="relative inline-block overflow-hidden align-bottom transition-[width] duration-500 ease-[cubic-bezier(.2,.8,.2,1)]" style={{ width: w ?? 'auto' }}>
+      <span ref={word} key={i} className="inline-block animate-[word-in_.6s_cubic-bezier(.2,.8,.2,1)_both] whitespace-nowrap pr-[.08em] italic text-tomato">{WORDS[i]}</span>
       <svg viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute -bottom-1 left-0 h-3 w-full text-mustard" aria-hidden="true"><path key={i} d="M2 14C50 4 150 4 198 12" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" className="animate-[draw_.8s_.2s_ease-out_both] [stroke-dasharray:220]" /></svg>
     </span>
   )

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@theme {
+  --color-velvet: #1a0710;
+  --color-velvet-2: #2a0c19;
+  --color-wine: #a3122e;
+  --color-gold: #e8b04a;
+  --color-cream: #f6ead8;
+  --color-dim: #b9a3a6;
+  --font-deco: "Limelight", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+@layer base {
+  *, ::before, ::after { min-width: 0; }
+  html { overflow-x: clip; scroll-behavior: smooth; }
+  body { @apply bg-velvet font-sans text-cream antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 8px; }
+  button { cursor: pointer; }
+}
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes sweep { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes bulbs { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes print { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes sheet { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes slide { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@keyframes kenburns { from { transform: scale(1.06); } to { transform: scale(1); } }
+@layer components {
+  .reveal { opacity: 0; }
+  .reveal.in { animation: fade-up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-35; }
+  .btn-gold { @apply bg-gold text-velvet shadow-[0_10px_30px_-10px_var(--color-gold)]; }
+  .chip { @apply rounded-full border border-cream/20 px-4 py-2 text-sm font-medium transition-colors hover:border-gold; }
+  .bulbs { background-image: radial-gradient(circle, #ffe2a0 0 2.5px, transparent 3px); background-size: 18px 18px; animation: bulbs 1.6s steps(2) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; }
+}

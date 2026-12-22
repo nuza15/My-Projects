@@ -122,9 +122,11 @@ export default function App() {
     setForm({ ...form, name: '', amount: '' })
   }
 
+  const [showAll, setShowAll] = useState(false)
   const delta = (a, b, invert) => {
     if (b == null) return null
     const d = a - b, good = invert ? d <= 0 : d >= 0
+    if (Math.round(d) === 0) return <span className="text-[13px] text-soft">Same as last month</span>
     return <span className={`text-[13px] ${good ? 'text-mint' : 'text-rose'}`}>{d >= 0 ? '▲' : '▼'} {fmt(Math.abs(d))} vs last month</span>
   }
 
@@ -229,7 +231,7 @@ export default function App() {
           </form>
 
           <ul key={mi + cf} className="mt-3 divide-y divide-edge">
-            {rows.map((t, i) => (
+            {rows.slice(0, showAll ? rows.length : 8).map((t, i) => (
               <li key={t.id} className="flex items-center gap-3 py-3 transition-colors hover:bg-edge/30" style={{ animation: `rise .5s ${Math.min(i, 12) * 40}ms both` }}>
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl text-[14px] font-bold text-night" style={{ background: CATS[t.cat] || '#34d399' }}>{t.name[0]}</span>
                 <div className="min-w-0 flex-1"><p className="truncate font-medium">{t.name}</p><p className="text-[13px] text-soft">{t.cat} · {m.label.split(' ')[0].slice(0, 3)} {t.day}</p></div>
@@ -239,6 +241,11 @@ export default function App() {
             ))}
             {!rows.length && <li className="py-8 text-center text-soft">No transactions match.</li>}
           </ul>
+          {rows.length > 8 && (
+            <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-2 w-full rounded-xl border border-edge py-3 text-[14px] font-medium text-soft transition-colors hover:border-mint hover:text-white">
+              {showAll ? 'Show less' : `Show all ${rows.length} transactions`}
+            </button>
+          )}
         </section>
         <a href={PORTFOLIO_URL} className="mx-auto block w-fit rounded-full border border-edge px-4 py-2 text-[13px] text-soft transition-colors hover:border-mint hover:text-white">← Built by Nutsa · back to portfolio</a>
         <p className="pb-4 text-center text-[13px] text-soft lg:hidden">Demo dashboard with sample data, built with React and Tailwind CSS by Nutsa Razmadze.</p>

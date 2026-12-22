@@ -88,6 +88,22 @@ const ART = {
       {[44, 60, 76].map((x) => <path key={x} d={`M${x} 104l-4 10`} stroke="#4f7cff" strokeWidth="4" strokeLinecap="round" />)}
     </>
   ),
+  learn: (
+    <>
+      <rect x="18" y="20" width="84" height="84" rx="16" fill="#d7263d" stroke="#0b0730" strokeWidth="3" transform="rotate(-6 60 62)" />
+      <rect x="18" y="20" width="84" height="84" rx="16" {...S} />
+      <text x="60" y="84" textAnchor="middle" fontFamily="Noto Sans Georgian, sans-serif" fontWeight="800" fontSize="56" fill="#0b0730">ა</text>
+      <circle cx="98" cy="24" r="12" fill="#f2b134" stroke="#0b0730" strokeWidth="3" /><path d="m92 24 4 4 7-8" fill="none" stroke="#0b0730" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  cinema: (
+    <>
+      <path d="M14 44h92v52a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8z" fill="#1a0710" stroke="#0b0730" strokeWidth="3" />
+      <path d="M14 44 20 22l88 0-2 22z" {...S} />
+      {[30, 52, 74, 96].map((x) => <path key={x} d={`M${x - 8} 22l10 22`} stroke="#0b0730" strokeWidth="3" />)}
+      <path d="M50 60v30l26-15z" fill="#e8b04a" stroke="#0b0730" strokeWidth="3" strokeLinejoin="round" />
+    </>
+  ),
 }
 
 export function ChromeDefs() {
@@ -185,11 +201,12 @@ export default function Projects() {
           <h2 className="chrome font-display text-[clamp(48px,10vw,128px)] font-black leading-[0.9] tracking-[-0.03em]">PROJECTS</h2>
           <p className="mt-4 inline-block rounded-full border-2 border-navy bg-white px-4 py-2 pixel text-[13px]">{PROJECTS.length} live projects, {PROJECTS.length} different styles · click a card to flip</p>
         </Reveal>
-        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:[&>*:last-child:nth-child(3n+1)]:col-start-2">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[11vw] pb-8 pt-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:p-0 lg:grid-cols-3 lg:[&>*:last-child:nth-child(3n+1)]:col-start-2">
           {PROJECTS.map((p, i) => (
-            <Reveal key={p.title} delay={(i % 3) * 90}><Card p={p} i={i} /></Reveal>
+            <Reveal key={p.title} delay={(i % 3) * 90} className="w-[78vw] shrink-0 snap-center sm:w-auto"><Card p={p} i={i} /></Reveal>
           ))}
         </div>
+        <p className="mt-1 text-center pixel text-[12px] text-white/70 sm:hidden">swipe for more · {PROJECTS.length} cards</p>
         <Reveal className="mt-14 text-center">
           <a href={gh.href} target="_blank" rel="noopener" className="glossy !min-h-14 !px-8 !text-[16px]" style={{ '--g': 'var(--color-cyan)' }}>
             <Icon name="github" className="size-5" /> More on github.com/nuza15

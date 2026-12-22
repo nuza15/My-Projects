@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #fff7ea;
+  --color-card: #fffdf8;
+  --color-ink: #1c1b2e;
+  --color-red: #d7263d;
+  --color-gold: #f2b134;
+  --color-teal: #1f8a8a;
+  --color-plum: #6c3c8e;
+  --color-mute: #7b7689;
+  --font-serif: "Young Serif", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-geo: "Noto Sans Georgian", "Manrope", sans-serif;
+}
+@layer base {
+  *, ::before, ::after { min-width: 0; }
+  html { overflow-x: clip; scroll-behavior: smooth; }
+  body { @apply bg-paper font-sans text-ink antialiased; overflow-x: clip; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 10px; }
+  button { cursor: pointer; }
+}
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-16px) rotate(calc(var(--r,0deg) + 6deg)); } }
+@keyframes xp { 0% { opacity: 0; transform: translateY(0) scale(.6); } 25% { opacity: 1; transform: translateY(-12px) scale(1.1); } 100% { opacity: 0; transform: translateY(-50px); } }
+@keyframes stamp { 0% { opacity: 0; transform: scale(2) rotate(-12deg); } 60% { opacity: 1; transform: scale(.92) rotate(-8deg); } 100% { transform: scale(1) rotate(-8deg); } }
+@keyframes ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@layer components {
+  .reveal { opacity: 0; }
+  .reveal.in { animation: fade-up .8s cubic-bezier(.2,.7,.2,1) both; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 text-[15px] font-bold transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:pointer-events-none disabled:opacity-40; }
+  .tile3d { perspective: 800px; }
+  .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; }
+}

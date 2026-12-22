@@ -1,6 +1,6 @@
 # Nutsa Razmadze — portfolio and projects
 
-My Y2K-style portfolio ("NUTSA OS 2000") plus nine React + Tailwind CSS projects, each in a different field and style.
+My Y2K-style portfolio ("NUTSA OS 2000") plus eleven React + Tailwind CSS projects, each in a different field and style.
 Everything is built with React 19, Vite and Tailwind CSS v4.
 
 | Project | Field | Style | Folder |
@@ -15,6 +15,8 @@ Everything is built with React 19, Vite and Tailwind CSS v4.
 | Saffron | Recipe site | Warm editorial, tomato and mustard | `projects/saffron` |
 | Flipside | Game | Neo-brutalist pastels | `projects/flipside` |
 | Nimbus | Weather app | Glass over animated skies | `projects/nimbus` |
+| Anbani | Learning app | Warm paper, Georgian red and gold | `projects/anbani` |
+| Kino | Cinema booking | Velvet red and gold, art deco | `projects/kino` |
 
 ## Run locally
 

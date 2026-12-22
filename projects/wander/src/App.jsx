@@ -74,15 +74,15 @@ export default function App() {
   return (
     <>
       <header className="relative overflow-hidden bg-sky-soft">
-        <div className="absolute -right-24 -top-24 size-72" aria-hidden="true">
+        <div className="absolute -right-28 -top-28 size-56 sm:-right-24 sm:-top-24 sm:size-72" aria-hidden="true">
           <svg viewBox="0 0 100 100" className="absolute -inset-10 animate-[spin_40s_linear_infinite] text-sun/60">{Array.from({ length: 16 }, (_, i) => <rect key={i} x="49" y="0" width="2" height="12" rx="1" fill="currentColor" transform={`rotate(${i * 22.5} 50 50)`} />)}</svg>
           <div className="absolute inset-0 rounded-full bg-sun" />
         </div>
-        <svg viewBox="0 0 1200 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-          <path id="flight" d="M-40 330 C 250 120, 520 380, 760 200 S 1100 60, 1260 120" fill="none" stroke="#10294a" strokeOpacity=".18" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" />
+        <svg viewBox="0 0 1200 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block" aria-hidden="true">
+          <path id="flight" d="M-40 390 C 250 300, 560 400, 800 250 S 1100 60, 1260 110" fill="none" stroke="#10294a" strokeOpacity=".18" strokeWidth="3" strokeDasharray="2 12" strokeLinecap="round" />
         </svg>
         {!reduceMotion && (
-          <svg viewBox="0 0 1200 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+          <svg viewBox="0 0 1200 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full sm:block" aria-hidden="true">
             <g><path d="M-14 -6 L16 0 L-14 6 L-8 0z" fill="#ff6b57" /><animateMotion dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#flight" /></animateMotion></g>
           </svg>
         )}

@@ -19,16 +19,47 @@ const COLS = [
   { id: 'done', name: 'Done' },
 ]
 const TAGS = { Design: 'bg-pink-100 text-pink-700', Code: 'bg-blue-100 text-blue-700', Bug: 'bg-red-100 text-red-700', Research: 'bg-amber-100 text-amber-800', Launch: 'bg-emerald-100 text-emerald-700' }
+const PEOPLE = {
+  NR: { name: 'Nutsa R.', bg: 'bg-volt text-white' },
+  AK: { name: 'Ana K.', bg: 'bg-pink-200 text-pink-800' },
+  LB: { name: 'Luka B.', bg: 'bg-amber-200 text-amber-900' },
+  GM: { name: 'Gio M.', bg: 'bg-emerald-200 text-emerald-900' },
+}
 const START = [
-  { id: 1, col: 'todo', title: 'Write onboarding copy', tag: 'Design', pri: 1 },
-  { id: 2, col: 'todo', title: 'Fix date picker on Safari', tag: 'Bug', pri: 2 },
-  { id: 3, col: 'todo', title: 'Compare three chart libraries', tag: 'Research' },
-  { id: 4, col: 'doing', title: 'Build settings page in React', tag: 'Code', pri: 2 },
-  { id: 5, col: 'doing', title: 'Dark mode colour tokens', tag: 'Design' },
-  { id: 6, col: 'done', title: 'Set up Vite and Tailwind', tag: 'Code' },
-  { id: 7, col: 'done', title: 'Plan the beta launch', tag: 'Launch' },
+  { id: 1, col: 'todo', title: 'Write onboarding copy', tag: 'Design', pri: 1, who: 'AK', due: 'Dec 23' },
+  { id: 2, col: 'todo', title: 'Fix date picker on Safari', tag: 'Bug', pri: 2, who: 'NR', due: 'Dec 22' },
+  { id: 3, col: 'todo', title: 'Compare three chart libraries', tag: 'Research', who: 'LB', due: 'Dec 27' },
+  { id: 8, col: 'todo', title: 'Empty states for the inbox', tag: 'Design', who: 'AK', due: 'Dec 26' },
+  { id: 9, col: 'todo', title: 'Write release notes', tag: 'Launch', pri: 1, who: 'GM', due: 'Dec 28' },
+  { id: 4, col: 'doing', title: 'Build settings page in React', tag: 'Code', pri: 2, who: 'NR', due: 'Dec 21' },
+  { id: 5, col: 'doing', title: 'Dark mode colour tokens', tag: 'Design', who: 'AK', due: 'Dec 24' },
+  { id: 10, col: 'doing', title: 'Keyboard shortcuts for the board', tag: 'Code', pri: 1, who: 'NR', due: 'Dec 23' },
+  { id: 6, col: 'done', title: 'Set up Vite and Tailwind', tag: 'Code', who: 'NR', due: 'Dec 16' },
+  { id: 7, col: 'done', title: 'Plan the beta launch', tag: 'Launch', who: 'GM', due: 'Dec 17' },
+  { id: 11, col: 'done', title: 'Interview five beta users', tag: 'Research', who: 'LB', due: 'Dec 18' },
 ]
-const load = () => { try { return JSON.parse(localStorage.getItem('tidy-cards')) || START } catch { return START } }
+
+function Avatar({ id, className = 'size-7 text-[11px]', style }) {
+  const p = PEOPLE[id]
+  if (!p) return null
+  return <span title={p.name} style={style} className={`relative grid shrink-0 place-items-center rounded-full font-semibold ring-2 ring-white ${p.bg} ${className}`}>{id}</span>
+}
+
+// A small burst of blue confetti when something lands in Done.
+function confetti(x, y) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const colors = ['#2f5bff', '#7c9bff', '#12141c', '#34d399', '#c7d2fe']
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('span')
+    Object.assign(d.style, { position: 'fixed', left: `${x}px`, top: `${y}px`, width: '7px', height: '11px', borderRadius: '2px', background: colors[i % colors.length], zIndex: 60, pointerEvents: 'none' })
+    document.body.appendChild(d)
+    const a = Math.random() * Math.PI * 2, r = 60 + Math.random() * 110
+    d.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * r}px), calc(-50% + ${Math.sin(a) * r + 60}px)) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
+      { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => d.remove()
+  }
+}
+
+const load = () => { try { return JSON.parse(localStorage.getItem('tidy-cards-v2')) || START } catch { return START } }
 
 function Card({ c, onMove, onDelete, onEdit, onPri, dragging, setDragging, fresh }) {
   const [edit, setEdit] = useState(false)
@@ -57,6 +88,16 @@ function Card({ c, onMove, onDelete, onEdit, onPri, dragging, setDragging, fresh
       ) : (
         <p onDoubleClick={() => setEdit(true)} className={`mt-2 text-[15px] font-medium leading-snug ${c.col === 'done' ? 'text-sub line-through' : ''}`}>{c.title}</p>
       )}
+      {(c.due || c.who) && (
+        <div className="mt-3 flex items-center justify-between">
+          {c.due ? (
+            <span className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] ${c.col === 'done' ? 'text-sub' : 'bg-wash text-ink/70'}`}>
+              <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M8 3v4M16 3v4M4 10h16" /></svg>{c.due}
+            </span>
+          ) : <span />}
+          <Avatar id={c.who} />
+        </div>
+      )}
     </li>
   )
 }
@@ -79,10 +120,20 @@ export default function App() {
   }, [])
   const timer = useRef(null)
 
-  useEffect(() => { try { localStorage.setItem('tidy-cards', JSON.stringify(cards)) } catch { /* ignore */ } }, [cards])
+  useEffect(() => { try { localStorage.setItem('tidy-cards-v2', JSON.stringify(cards)) } catch { /* ignore */ } }, [cards])
 
   const update = (id, f) => setCards((cs) => cs.map((c) => (c.id === id ? { ...c, ...f(c) } : c)))
-  const move = (id, dir) => animate(() => update(id, (c) => ({ col: COLS[COLS.findIndex((x) => x.id === c.col) + dir].id })))
+  const celebrate = (col) => {
+    if (col !== 'done') return
+    const el = document.getElementById('col-done')?.getBoundingClientRect()
+    if (el) setTimeout(() => confetti(el.left + el.width / 2, el.top + 60), 250)
+  }
+  const move = (id, dir) => {
+    const c = cards.find((x) => x.id === id)
+    const to = COLS[COLS.findIndex((x) => x.id === c.col) + dir].id
+    animate(() => update(id, () => ({ col: to })))
+    celebrate(to)
+  }
   const del = (c) => {
     animate(() => setCards((cs) => cs.filter((x) => x.id !== c.id)))
     setUndo({ card: c, index: cards.indexOf(c) })
@@ -94,14 +145,14 @@ export default function App() {
     const d = drafts[col] || { title: '', tag: 'Code' }
     if (!d.title.trim()) return
     const id = Date.now()
-    setCards((cs) => [...cs, { id, col, title: d.title.trim(), tag: d.tag, pri: 0 }])
+    setCards((cs) => [...cs, { id, col, title: d.title.trim(), tag: d.tag, pri: 0, who: 'NR' }])
     setFresh(id)
     setDrafts({ ...drafts, [col]: { ...d, title: '' } })
   }
   const drop = (col, e) => {
     e.preventDefault(); setOver(null)
     const id = +e.dataTransfer.getData('text/plain')
-    if (id) animate(() => update(id, () => ({ col })))
+    if (id) { const was = cards.find((x) => x.id === id)?.col; animate(() => update(id, () => ({ col }))); if (was !== col) celebrate(col) }
   }
 
   const shown = cards.filter((c) => (tag === 'All' || c.tag === tag) && c.title.toLowerCase().includes(q.toLowerCase()))
@@ -119,7 +170,29 @@ export default function App() {
         </div>
       </header>
 
-      <h1 className="mt-8 text-[clamp(30px,4vw,44px)] font-bold tracking-tight" style={{ animation: 'rise .6s both' }}>Product sprint</h1>
+      <div className="mt-8 flex flex-wrap items-end justify-between gap-4" style={{ animation: 'rise .6s both' }}>
+        <div>
+          <p className="text-[13px] font-medium uppercase tracking-[.14em] text-volt">Sprint 14 · Dec 15 to Dec 28</p>
+          <h1 className="mt-1 text-[clamp(30px,4vw,44px)] font-bold tracking-tight">Product sprint</h1>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex -space-x-1.5">{Object.keys(PEOPLE).map((id, i) => <Avatar key={id} id={id} className="size-9 text-[12px]" style={{ zIndex: 10 - i }} />)}</div>
+          <span className="text-[13px] text-sub">4 people</span>
+        </div>
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4" style={{ animation: 'rise .6s .1s both' }}>
+        {[
+          ['Tasks', cards.length, 'text-ink'],
+          ['In progress', cards.filter((c) => c.col === 'doing').length, 'text-volt'],
+          ['Done', done, 'text-emerald-600'],
+          ['High priority', cards.filter((c) => c.pri === 2 && c.col !== 'done').length, 'text-red-600'],
+        ].map(([k, v, cls]) => (
+          <div key={k} className="rounded-xl border border-line bg-white px-4 py-3">
+            <p className="text-[12px] font-medium uppercase tracking-[.1em] text-sub">{k}</p>
+            <p key={v} className={`text-[26px] font-bold tabular-nums ${cls}`} style={{ animation: 'pop .3s both' }}>{v}</p>
+          </div>
+        ))}
+      </div>
       {cards.length > 0 && done === cards.length && <p className="mt-3 w-fit rounded-lg bg-emerald-50 px-3 py-2 text-[14px] font-medium text-emerald-700" style={{ animation: 'pop .4s both' }}>Every task is done. Nice sprint!</p>}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tasks  ( / )" aria-label="Search tasks" className="min-h-10 w-full rounded-lg border border-line bg-white px-3 text-[16px] outline-none focus:border-volt sm:w-60" />
@@ -135,7 +208,7 @@ export default function App() {
           const list = shown.filter((c) => c.col === col.id).sort((a, b) => (byPri ? (b.pri || 0) - (a.pri || 0) : 0))
           const d = drafts[col.id] || { title: '', tag: 'Code' }
           return (
-            <section key={col.id} onDragOver={(e) => { e.preventDefault(); setOver(col.id) }} onDragLeave={() => setOver(null)} onDrop={(e) => drop(col.id, e)}
+            <section key={col.id} id={`col-${col.id}`} onDragOver={(e) => { e.preventDefault(); setOver(col.id) }} onDragLeave={() => setOver(null)} onDrop={(e) => drop(col.id, e)}
               style={{ animation: `rise .6s ${ci * 100}ms both` }} className={`flex flex-col rounded-2xl border-2 p-3 transition-colors ${over === col.id ? 'border-dashed border-volt bg-blue-50' : 'border-transparent bg-[#eceef3]'}`}>
               <h2 className="flex items-center gap-2 px-1 pb-3 text-[15px] font-semibold">
                 <span className={`size-2.5 rounded-full ${col.id === 'todo' ? 'bg-sub' : col.id === 'doing' ? 'bg-volt' : 'bg-emerald-500'}`} />

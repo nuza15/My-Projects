@@ -33,7 +33,7 @@ export default function Contact() {
         <Reveal className="mb-10 text-center">
           <h2 className="chrome font-display text-[clamp(56px,13vw,170px)] font-black leading-[0.85] tracking-[-0.04em]">SAY HI!</h2>
         </Reveal>
-        <div className="grid items-start gap-6 md:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid items-start gap-6 md:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
           <Reveal>
             <Win title="buddy_list.exe" icon="user" bodyClass="p-3">
               <p className="px-1 pixel text-[12px] text-navy/60">ONLINE ({SOCIALS.length})</p>
